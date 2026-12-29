@@ -213,3 +213,12 @@ p {
     font-size: 18px;
   }
 }
+footer {
+  flex-wrap: wrap;
+}
+@media (max-width: 540px) {
+  #info {
+    order: 5;
+    width: 100%;
+  }
+}

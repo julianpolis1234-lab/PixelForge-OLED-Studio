@@ -375,3 +375,41 @@ click("code", () => {
 });
 tool(1);
 render();
+function localProject(write: boolean) {
+  const request = indexedDB.open("pixelforge", 1);
+  const fail = () => {
+    msg.textContent = "No se pudo acceder al almacenamiento local.";
+  };
+  request.onerror = fail;
+  request.onupgradeneeded = () => request.result.createObjectStore("projects");
+  request.onsuccess = () => {
+    const db = request.result;
+    const tx = db.transaction("projects", write ? "readwrite" : "readonly");
+    tx.onabort = fail;
+    const store = tx.objectStore("projects");
+    if (write) {
+      const record = { ...s, src: s.src === example ? "example" : s.src };
+      store.put(record, "slot1");
+      tx.oncomplete = () => {
+        msg.textContent =
+          "Guardado en este navegador. Guardar de nuevo reemplaza esta copia.";
+      };
+    } else {
+      const read = store.get("slot1");
+      read.onsuccess = () => {
+        if (!read.result) {
+          msg.textContent = "No hay copia guardada en este navegador.";
+          return;
+        }
+        save();
+        s = read.result;
+        if (read.result.src === "example") s.src = example;
+        render();
+        msg.textContent = "Copia local recuperada.";
+      };
+    }
+    db.close();
+  };
+}
+click("store", () => localProject(true));
+click("restore", () => localProject(false));
