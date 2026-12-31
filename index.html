@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<script type="module" crossorigin src="./assets/index-vId-RzGr.js"></script>
+<link rel="stylesheet" crossorigin href="./assets/index-C4V60b4u.css">
+
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Pixelforge · OLED Studio</title>
+  <header>
+    <strong><i>▟</i> Pixelforge</strong
+    ><select id="profile" aria-label="Pantalla">
+      <option value="64">SSD1306 · 128 × 64</option>
+      <option value="32">SSD1306 · 128 × 32</option></select
+    ><button id="png">PNG ↓</button
+    ><button class="primary" id="code">Exportar .h ↓</button>
+  </header>
+  <main>
+    <section>
+      <nav>
+        <b id="name">Sierra lunar</b><button id="blank">Nuevo</button
+        ><button id="example">Ejemplo</button
+        ><button id="open">＋ Importar</button
+        ><button id="clip">Vídeo</button>
+        <input hidden type="file" accept="video/*" id="movie" />
+        <input
+          hidden
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          id="file"
+        />
+      </nav>
+      <div class="space">
+        <div class="tools">
+          <button id="pen" title="Lápiz (P)" aria-label="Lápiz">✎</button
+          ><button id="erase" title="Borrador (E)" aria-label="Borrador">
+            ▱</button
+          ><button id="undo" aria-label="Deshacer">↶</button
+          ><button id="redo" aria-label="Rehacer">↷</button>
+        </div>
+        <div id="stage">
+          <canvas
+            id="art"
+            tabindex="0"
+            aria-label="Dibuja con flechas y espacio"
+          ></canvas>
+        </div>
+      </div>
+      <footer>
+        <button id="store">Guardar</button><button id="restore">Abrir</button>
+        <output id="info"></output><button id="minus">−</button
+        ><button id="zoom"></button><button id="plus">+</button>
+      </footer>
+    </section>
+    <div class="tabs">
+      <button id="previewTab">Vista OLED</button
+      ><button id="settingsTab">Ajustes</button>
+    </div>
+    <aside>
+      <article>
+        <h3>Vista OLED</h3>
+        <div class="screen"><canvas id="native"></canvas></div>
+        <small id="bytes"></small>
+      </article>
+      <form onsubmit="return false;">
+        <h3>Conversión</h3>
+        <label
+          >Ajuste<select id="fit">
+            <option>Encajar</option>
+            <option>Rellenar</option>
+            <option>Recortar</option>
+          </select></label
+        >
+        <label
+          >Transparencia<select id="bg">
+            <option value="black">Negro</option>
+            <option value="white">Blanco</option>
+          </select></label
+        >
+        <label>Umbral <output id="value"></output></label
+        ><input type="range" min="0" max="255" id="threshold" />
+        <label>Invertir<input type="checkbox" id="invert" /></label
+        ><button id="rotate">↻ Girar 90°</button>
+      </form>
+    </aside>
+  </main>
+  <p role="status" id="message"></p>
+  <dialog id="frames">
+    <h2>Elige un fotograma</h2>
+    <video controls playsinline muted></video>
+    <button id="cancelFrame">Cancelar</button>
+    <button class="primary" id="capture" disabled>Usar fotograma</button>
+  </dialog>
+</html>
