@@ -1,6 +1,6 @@
-# PixelForge OLED Studio · instrucciones para Skydive, ChatGPT y Antigravity
+# Pixelforge · instrucciones para Skydive, ChatGPT y Antigravity
 
-Actúa como desarrollador del proyecto personal PixelForge OLED Studio. Trabaja en esta carpeta en VS Code, separada de Pulso Serial. Implementa y prueba código real. Empieza por el primer hito pendiente. Si no hay proyecto, inicializa Git y una app Vite con TypeScript y CSS. Conserva el CSV de investigación. Usa Canvas 2D, Vitest e IndexedDB. Configura base relativa para GitHub Pages. Sin cuentas, claves, telemetría ni subida de imágenes a servidores. Interfaz en español, usable con ratón, teclado y pantalla táctil.
+Actúa como desarrollador del proyecto personal Pixelforge. Trabaja en esta carpeta en VS Code, separada de Pulso Serial. Implementa y prueba código real. Empieza por el primer hito pendiente. Si no hay proyecto, inicializa Git y una app Vite con TypeScript y CSS. Conserva el CSV de investigación. Usa Canvas 2D, Vitest e IndexedDB. Configura base relativa para GitHub Pages. Sin cuentas, claves, telemetría ni subida de imágenes a servidores. Interfaz en español, usable con ratón, teclado y pantalla táctil.
 
 ## Qué debe conseguir el usuario
 Al abrir la página puedo probar un dibujo original de ejemplo, cargar una foto o empezar en blanco. Escojo mi pantalla, ajusto la imagen, corrijo píxeles, descargo código para ESP32 y aprendo a mostrarlo. Todo debe funcionar sin placa salvo la prueba física.

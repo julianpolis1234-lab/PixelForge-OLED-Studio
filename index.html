@@ -3,9 +3,9 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width, initial-scale=1"
-  /><title>PixelForge · OLED Studio</title>
+  /><title>Pixelforge · OLED Studio</title>
   <header>
-    <strong><i>▟</i> PixelForge</strong
+    <strong><i>▟</i> Pixelforge</strong
     ><select id="profile" aria-label="Pantalla">
       <option value="64">SSD1306 · 128 × 64</option>
       <option value="32">SSD1306 · 128 × 32</option></select
@@ -18,7 +18,9 @@
         <b id="name">Sierra lunar</b><button id="blank">Nuevo</button
         ><button id="example">Ejemplo</button
         ><button id="open">＋ Importar</button
-        ><input
+        ><button id="clip">Vídeo</button>
+        <input hidden type="file" accept="video/*" id="movie" />
+        <input
           hidden
           type="file"
           accept="image/png,image/jpeg,image/webp"
@@ -80,5 +82,11 @@
     </aside>
   </main>
   <p role="status" id="message"></p>
+  <dialog id="frames">
+    <h2>Elige un fotograma</h2>
+    <video controls playsinline muted></video>
+    <button id="cancelFrame">Cancelar</button>
+    <button class="primary" id="capture" disabled>Usar fotograma</button>
+  </dialog>
   <script type="module" src="/main.ts"></script>
 </html>

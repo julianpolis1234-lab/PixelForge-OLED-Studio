@@ -413,3 +413,52 @@ function localProject(write: boolean) {
 }
 click("store", () => localProject(true));
 click("restore", () => localProject(false));
+
+const frames = document.querySelector("dialog")!;
+const video = document.querySelector("video")!;
+const capture = document.querySelector<HTMLButtonElement>("#capture")!;
+click("clip", () => input("movie").click());
+input("movie").onchange = () => {
+  const file = input("movie").files?.[0];
+  if (!file) return;
+  input("movie").value = "";
+  capture.disabled = true;
+  video.src = URL.createObjectURL(file);
+  frames.showModal();
+};
+video.onloadeddata = () => {
+  capture.disabled = video.videoWidth * video.videoHeight > 16000000;
+  if (capture.disabled) {
+    frames.close();
+    msg.textContent = "El vídeo supera los 16 megapíxeles por fotograma.";
+  }
+};
+video.onerror = () => {
+  if (!frames.open) return;
+  frames.close();
+  msg.textContent = "Vídeo no compatible. Prueba otro MP4 o WebM.";
+};
+click("cancelFrame", () => frames.close());
+frames.onclose = () => {
+  video.pause();
+  URL.revokeObjectURL(video.src);
+  video.removeAttribute("src");
+  video.load();
+};
+click("capture", async () => {
+  video.pause();
+  if (video.seeking || video.readyState < 2) return;
+  capture.disabled = true;
+  const time = video.currentTime.toFixed(2);
+  try {
+    const image = await createImageBitmap(video);
+    if (!frames.open) { image.close(); return; }
+    save();
+    s = fresh(image, "Fotograma " + time + " s", s.h);
+    render();
+    msg.textContent = "Fotograma importado. El vídeo se queda en tu dispositivo.";
+  } catch {
+    msg.textContent = "No se pudo leer el fotograma.";
+  }
+  frames.close();
+});

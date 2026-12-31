@@ -1,6 +1,6 @@
-# PixelForge · relevo de fase 1
+# Pixelforge · relevo de fase 1
 
-Proyecto local con Git. Sin publicación ni pruebas con hardware. Un editor a la vez. Leer PROMPT.md antes de seguir.
+Proyecto local con Git. Sin pruebas con hardware. Un editor a la vez. Leer PROMPT.md antes de seguir.
 
 ## Arranque
 Ejecutar npm ci al clonar y npm run dev -- --port 5179. Abrir http://localhost:5179/. Guardar conserva una única copia en IndexedDB por origen. Abrir recupera esa copia. Cambiar de puerto cambia el almacenamiento visible.
