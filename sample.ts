@@ -1,0 +1,51 @@
+const W = 128;
+function sample() {
+  const c = document.createElement("canvas");
+  c.width = W;
+  c.height = 64;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "black";
+  g.fillRect(0, 0, W, 64);
+  g.fillStyle = "white";
+  for (let i = 1; i < 44; i++)
+    g.fillRect((i * 47) % 128, (i * i * 7) % 32, 1, 1);
+  for (let y = -14; y <= 14; y++) {
+    const r = Math.floor(Math.sqrt(196 - y * y));
+    g.fillRect(83 - r, 22 + y, 2 * r + 1, 1);
+  }
+  for (let x = 0; x < W; x++) {
+    const y = Math.round(
+      Math.min(
+        13 + Math.abs(x - 41) * 0.92,
+        24 + Math.abs(x - 16),
+        22 + Math.abs(x - 107) * 0.8,
+        30 + Math.abs(x - 66) * 0.75,
+      ) + Math.sin(x * 1.4),
+    );
+    g.fillStyle = "black";
+    g.fillRect(x, y, 1, 64);
+    g.fillStyle = "white";
+    g.fillRect(
+      x,
+      y,
+      1,
+      x < 66 && x > 41 ? 1 : 2 + Math.floor(3 + 3 * Math.cos(x * 0.8)),
+    );
+    for (let j = 48; j < 64; j++)
+      if ((x * 7 + j * j) % 19 < 3 || j === 48) g.fillRect(x, j, 1, 1);
+  }
+  for (const x of [4, 12, 21, 30, 99, 110, 119, 126]) {
+    const top = 18 + (x % 17);
+    g.fillStyle = "black";
+    g.fillRect(x - 5, top, 11, 38);
+    g.fillStyle = "white";
+    g.fillRect(x, top, 1, 54 - top);
+    for (let y = 0; y < 53 - top; y++) {
+      let r = Math.floor(((y % 6) + y * 0.23) / 2);
+      g.fillRect(x - r, top + y, 2 * r + 1, 1);
+    }
+  }
+  return c;
+}
+const example = sample();
+export { example };

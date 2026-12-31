@@ -1,84 +1,153 @@
 <!doctype html>
 <html lang="es">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  /><title>Pixelforge · OLED Studio</title>
-  <header>
-    <strong><i>▟</i> Pixelforge</strong
-    ><select id="profile" aria-label="Pantalla">
-      <option value="64">SSD1306 · 128 × 64</option>
-      <option value="32">SSD1306 · 128 × 32</option></select
-    ><button id="png">PNG ↓</button
-    ><button class="primary" id="code">Exportar .h ↓</button>
-  </header>
-  <main>
-    <section>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#11151c" />
+    <title>Pixelforge · Estudio de pantallas</title>
+    <link rel="manifest" href="./app.webmanifest" />
+    <link rel="icon" href="./mark.svg" />
+  </head>
+  <body>
+    <header>
+      <strong><img src="./mark.svg" width="32" alt="" /> Pixelforge</strong
+      ><select aria-label="Pantalla" id="profile"></select
+      ><button id="guide">Guía de conexión</button
+      ><button id="projects">Proyectos</button
+      ><button id="theme" title="Cambiar tema">◐</button
+      ><button class="prime" id="export">Exportar ↗</button>
+    </header>
+    <main>
+      <section>
+        <nav>
+          <b id="name"></b><button id="blank">Nuevo</button
+          ><button id="example">Ejemplo</button
+          ><button id="library">Plantillas</button
+          ><button id="open">＋ Importar</button
+          ><input
+            hidden
+            type="file"
+            id="file"
+            accept="image/png,image/jpeg,image/webp,image/gif,.json"
+          />
+        </nav>
+        <div class="space">
+          <div id="tools"></div>
+          <div id="stage"><canvas id="art"></canvas></div>
+        </div>
+        <footer>
+          <button id="undo" title="Deshacer">↶</button
+          ><button id="redo" title="Rehacer">↷</button
+          ><input type="color" id="ink" value="#ffffff" aria-label="Color" />
+          <div id="palette" class="row"></div>
+          <label
+            >Trazo
+            <select id="size">
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>5</option>
+            </select></label
+          ><label><input type="checkbox" id="grid" />Rejilla</label
+          ><button id="minus">−</button><button id="zoom">Auto</button
+          ><button id="plus">+</button><output id="info"></output>
+        </footer>
+        <article>
+          <nav>
+            <h3>Animación</h3>
+            <button id="play">▶ Reproducir</button
+            ><label
+              ><input id="fps" type="number" min="1" max="30" value="8" />
+              FPS</label
+            ><button id="add">＋ Cuadro</button
+            ><button title="Mover cuadro a la izquierda" id="left">←</button
+            ><button title="Mover cuadro a la derecha" id="right">→</button
+            ><button id="copy">Duplicar</button
+            ><button id="del">Eliminar</button
+            ><label><input type="checkbox" id="onion" />Ver anterior</label>
+          </nav>
+          <div id="timeline"></div>
+        </article>
+        <p role="status" id="message"></p>
+      </section>
+      <aside>
+        <article>
+          <h3>Vista de pantalla</h3>
+          <div class="screen"><canvas id="native"></canvas></div>
+          <label
+            >Panel
+            <select id="tint">
+              <option>Blanco</option>
+              <option>Azul</option>
+              <option>Ámbar</option>
+              <option>Bicolor</option>
+            </select></label
+          ><input
+            id="band"
+            hidden
+            aria-label="Altura de la franja amarilla"
+            type="range"
+            min="1"
+            max="99"
+            value="25"
+          />
+          <p id="bytes"></p>
+          <button id="bench">Comparar pantallas</button>
+        </article>
+        <article>
+          <h3>Capas</h3>
+          <nav>
+            <select id="layer" aria-label="Capa"></select
+            ><button id="newLayer">＋</button><button id="dropLayer">−</button
+            ><button id="mirror">Espejo</button>
+          </nav>
+          <label
+            ><input type="checkbox" id="visible" checked />Mostrar capa</label
+          >
+        </article>
+        <article>
+          <h3>Conversión</h3>
+          <label
+            >Ajuste<select id="fit">
+              <option>Encajar</option>
+              <option>Rellenar</option>
+              <option>Recortar</option>
+            </select></label
+          ><label
+            >Fondo<select id="bg">
+              <option value="black">Negro</option>
+              <option value="white">Blanco</option>
+            </select></label
+          ><label
+            >Tramado<select id="mode">
+              <option>Umbral</option>
+              <option>Bayer</option>
+              <option>Floyd</option>
+            </select></label
+          ><label>Umbral <output id="value"></output></label
+          ><input type="range" min="0" max="255" id="threshold" />
+          <nav>
+            <label>Invertir<input type="checkbox" id="invert" /></label
+            ><button id="rotate">↻ Girar 90°</button
+            ><button id="compare">Comparar</button>
+          </nav>
+        </article>
+        <article>
+          <nav>
+            <button id="store">Guardar</button
+            ><button id="restore">Abrir</button><button id="png">PNG ↓</button
+            ><button id="code">.h ↓</button>
+          </nav>
+        </article>
+      </aside>
+    </main>
+    <dialog>
       <nav>
-        <b id="name">Sierra lunar</b><button id="blank">Nuevo</button
-        ><button id="example">Ejemplo</button
-        ><button id="open">＋ Importar</button
-        ><input
-          hidden
-          type="file"
-          accept="image/png,image/jpeg,image/webp"
-          id="file"
-        />
+        <h2></h2>
+        <button id="close" aria-label="Cerrar">✕</button>
       </nav>
-      <div class="space">
-        <div class="tools">
-          <button id="pen" title="Lápiz (P)" aria-label="Lápiz">✎</button
-          ><button id="erase" title="Borrador (E)" aria-label="Borrador">
-            ▱</button
-          ><button id="undo" aria-label="Deshacer">↶</button
-          ><button id="redo" aria-label="Rehacer">↷</button>
-        </div>
-        <div id="stage">
-          <canvas
-            id="art"
-            tabindex="0"
-            aria-label="Dibuja con flechas y espacio"
-          ></canvas>
-        </div>
-      </div>
-      <footer>
-        <button id="store">Guardar</button><button id="restore">Abrir</button>
-        <output id="info"></output><button id="minus">−</button
-        ><button id="zoom"></button><button id="plus">+</button>
-      </footer>
-    </section>
-    <div class="tabs">
-      <button id="previewTab">Vista OLED</button
-      ><button id="settingsTab">Ajustes</button>
-    </div>
-    <aside>
-      <article>
-        <h3>Vista OLED</h3>
-        <div class="screen"><canvas id="native"></canvas></div>
-        <small id="bytes"></small>
-      </article>
-      <form onsubmit="return false;">
-        <h3>Conversión</h3>
-        <label
-          >Ajuste<select id="fit">
-            <option>Encajar</option>
-            <option>Rellenar</option>
-            <option>Recortar</option>
-          </select></label
-        >
-        <label
-          >Transparencia<select id="bg">
-            <option value="black">Negro</option>
-            <option value="white">Blanco</option>
-          </select></label
-        >
-        <label>Umbral <output id="value"></output></label
-        ><input type="range" min="0" max="255" id="threshold" />
-        <label>Invertir<input type="checkbox" id="invert" /></label
-        ><button id="rotate">↻ Girar 90°</button>
-      </form>
-    </aside>
-  </main>
-  <p role="status" id="message"></p>
-  <script type="module" src="/main.ts"></script>
+      <div id="body"></div>
+    </dialog>
+    <script type="module" src="/studio.js"></script>
+  </body>
 </html>

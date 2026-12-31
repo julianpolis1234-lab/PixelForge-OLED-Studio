@@ -1,1 +1,23 @@
-{"name":"pixelforge","private":true,"type":"module","scripts":{"dev":"vite","build":"tsc --noEmit && vite build --base=./","test":"vitest run"},"devDependencies":{"playwright-core":"^1.66.1","prettier":"^3.10.3","typescript":"^7.1.2","vite":"^8.4.6","vitest":"^5.1.2"}}
+{
+  "name": "pixelforge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build --base=./ && node offline.mjs",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "gifuct-js": "^2.1.2",
+    "idb-keyval": "^6.3.0"
+  },
+  "version": "2.0.0"
+}
