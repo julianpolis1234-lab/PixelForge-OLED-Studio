@@ -1,3 +1,7 @@
+import { translate } from "./language";
+const prompt = (text, value) => window.prompt(translate(text), value);
+const alert = (text) => window.alert(translate(text));
+const confirm = (text) => window.confirm(translate(text));
 import "./style.css";
 import { example } from "./sample";
 import {
@@ -465,7 +469,7 @@ bind("mirror", () => {
 function choose(t) {
   tool = t;
   for (const b of $("tools").children)
-    b.className = b.textContent === t ? "active" : "";
+    b.className = b.dataset.tool === t ? "active" : "";
   msg(
     t === "Mover"
       ? "Arrastra la selección o toda la capa activa"
@@ -486,6 +490,7 @@ for (const t of [
   "Limpiar",
 ]) {
   const b = document.createElement("button");
+  b.dataset.tool = t;
   b.textContent = t;
   b.onclick = () => {
     if (t === "Limpiar") {
