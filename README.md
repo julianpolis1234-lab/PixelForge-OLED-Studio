@@ -2,13 +2,13 @@
 
 [Open the editor](https://julianpolis1234-lab.github.io/Pixelforge/)
 
-Turn a photo, a frame from an animation, or a drawing into a one-bit bitmap for an SSD1306 OLED display. Pixelforge runs in your browser. Images and videos stay on your device.
+Turn a photo or drawing into a one-bit bitmap for an SSD1306 OLED display. Pixelforge runs in your browser. Images stay on your device.
 
 ![Pixelforge showing the Sierra lunar example and the OLED preview](screenshot.png)
 
 ## Try it
 
-1. Select 128 × 64 or 128 × 32. Start with **Ejemplo**, import a PNG, JPEG or WebP with **Importar**, or choose **Vídeo** and pause on a frame. Video support depends on your browser.
+1. Select 128 × 64 or 128 × 32. Start with **Ejemplo** or import a PNG, JPEG or WebP with **Importar**.
 2. Adjust **Umbral** to separate light and dark pixels. Use **Invertir** to swap them. Draw with P or erase with E.
 3. Download a PNG or use **Exportar .h** for an Arduino-compatible header. **Guardar** stores one project in this browser. **Abrir** restores it.
 

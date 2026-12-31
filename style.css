@@ -222,14 +222,3 @@ footer {
     width: 100%;
   }
 }
-
-dialog {
-  width: min(640px, 85vw);
-  background: #191b20;
-  color: inherit;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-}
-dialog::backdrop { background: #000b; }
-video { display: block; width: 100%; max-height: 55vh; margin-bottom: 16px; }
-nav { flex-wrap: wrap; }

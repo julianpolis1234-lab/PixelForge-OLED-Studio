@@ -18,9 +18,7 @@
         <b id="name">Sierra lunar</b><button id="blank">Nuevo</button
         ><button id="example">Ejemplo</button
         ><button id="open">＋ Importar</button
-        ><button id="clip">Vídeo</button>
-        <input hidden type="file" accept="video/*" id="movie" />
-        <input
+        ><input
           hidden
           type="file"
           accept="image/png,image/jpeg,image/webp"
@@ -82,11 +80,5 @@
     </aside>
   </main>
   <p role="status" id="message"></p>
-  <dialog id="frames">
-    <h2>Elige un fotograma</h2>
-    <video controls playsinline muted></video>
-    <button id="cancelFrame">Cancelar</button>
-    <button class="primary" id="capture" disabled>Usar fotograma</button>
-  </dialog>
   <script type="module" src="/main.ts"></script>
 </html>
